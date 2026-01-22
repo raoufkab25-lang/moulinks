@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MouLinks - روابطي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .main-title {
+            color: #333;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .links-container #links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section-title {
+            color: #555;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .link-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .link-card i {
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .link-card span {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .link-card {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1 class="main-title">MouLinks</h1>
+        </header>
+
+        <div class="links-container">
+            <h2 class="section-title">كل الروابط التي ذكرتها في الفيديوهات</h2>
+            <div id="links-container">
+                <!-- الروابط ستضاف هنا ديناميكياً -->
+            </div>
+        </div>
+
+        <footer>
+            <p>صنع بـ ❤️ بواسطة MouLinks</p>
+        </footer>
+    </div>
+
+    <script>
+        // تحميل البيانات من localStorage
+        function loadData() {
+            const data = localStorage.getItem('moulinksData');
+            return data ? JSON.parse(data) : {
+                logo: 'https://via.placeholder.com/150',
+                channelName: 'اسم القناة',
+                bio: 'نبذة تعريفية',
+                links: []
+            };
+        }
+
+        // عرض البيانات في الصفحة
+        function displayData() {
+            const data = loadData();
+
+            // عرض الروابط
+            const linksContainer = document.querySelector('.links-container #links-container');
+            if (linksContainer) {
+                linksContainer.innerHTML = '';
+
+                data.links.forEach((link, index) => {
+                    const linkCard = document.createElement('a');
+                    linkCard.className = 'link-card';
+                    linkCard.href = link.url;
+                    linkCard.target = '_blank';
+
+                    // إذا كان الرابط الأخير، استخدم اسم القناة كعنوان
+                    const title = (index === data.links.length - 1) ? data.channelName : link.title;
+
+                    linkCard.innerHTML = `
+                        <i class="${link.icon}"></i>
+                        <span>${title}</span>
+                    `;
+
+                    linksContainer.appendChild(linkCard);
+                });
+            }
+        }
+
+        // تحميل البيانات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', displayData);
+    </script>
+</body>
+</html>
